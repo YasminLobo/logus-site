@@ -1,10 +1,36 @@
 <!doctype html>
 <html lang="pt-BR">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Prévia Logus</title>
-<body style="font:16px system-ui;max-width:620px;margin:15vh auto;padding:24px;color:#17124f;background:#fbf8f1">
-<h1>Esta é uma prévia estática da Logus</h1>
-<p>A landing page e o vídeo institucional estão disponíveis. Login, rastreamento de pedidos e rotas precisam do servidor Node.js e do banco de dados, que o GitHub Pages não executa.</p>
-<p><a href="./">Voltar à página inicial</a></p>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f4ec"><title>Prévia do entregador — Logus</title>
+<link rel="icon" href="img/favicon.png"><link rel="stylesheet" href="css/style.css">
+<style>
+body{min-height:100vh;background:#f7f4ec;color:#17124f}.demo-top{display:flex;align-items:center;justify-content:space-between;padding:20px clamp(20px,5vw,64px);background:#fff;border-bottom:1px solid #e9e5dc}.demo-top img{width:145px}.demo-top a:last-child{font-weight:700}.demo-wrap{width:min(920px,calc(100% - 32px));margin:52px auto}.demo-card{background:#fff;border:1px solid #e7e2d8;border-radius:24px;padding:clamp(24px,5vw,48px);box-shadow:0 16px 48px #17124f0d}.demo-card h1{font-size:clamp(2rem,5vw,3rem);margin:8px 0 12px}.demo-card p{line-height:1.65}.demo-login{max-width:540px;margin:36px auto}.demo-login label{display:block;font-weight:700;margin:18px 0 8px}.demo-login input{width:100%;min-height:52px;border:1.5px solid #d7d4e5;border-radius:13px;padding:12px 15px;font:inherit;color:#17124f}.demo-login button{margin-top:18px;width:100%;border:0;cursor:pointer}.demo-note{background:#f2f0ff;border-radius:12px;padding:13px 16px;font-size:.9rem}.demo-head{display:flex;justify-content:space-between;gap:16px;align-items:center}.demo-head button{border:1.5px solid #d7d4e5;border-radius:999px;background:#fff;color:#281dd8;padding:10px 16px;font-weight:700;cursor:pointer}.demo-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0}.demo-stat{background:#f7f4ec;border-radius:16px;padding:18px}.demo-stat b{display:block;font-size:1.35rem;margin-top:6px}.demo-route{background:#221b67;color:#fff;border-radius:18px;padding:20px;margin:24px 0}.demo-line{display:flex;gap:14px;align-items:center;margin:16px 0}.demo-dot{width:14px;height:14px;border-radius:50%;background:#cfe45d;box-shadow:0 0 0 5px #ffffff22;flex:none}.demo-van{font-size:1.4rem}.demo-stop{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #e9e5dc;padding:16px 0}.demo-stop span{color:#6b6681;font-size:.9rem}.demo-start{border:0;border-radius:999px;background:#281dd8;color:white;padding:14px 22px;font-weight:700;cursor:pointer}.demo-exit{display:block;margin-top:18px;color:#625c79;text-align:center;font-weight:700}@media(max-width:620px){.demo-wrap{margin:24px auto}.demo-stats{grid-template-columns:1fr}.demo-head{align-items:flex-start}.demo-stop{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="demo-top"><a href="./" aria-label="Voltar ao início da Logus"><img src="img/logo-azul.png" alt="Logus"></a><a href="./">Voltar ao site →</a></header>
+<main class="demo-wrap">
+<section class="demo-card demo-login" id="demo-login">
+  <p class="eyebrow">ÁREA DO ENTREGADOR · DEMONSTRAÇÃO</p><h1>Conheça a rotina Logus.</h1>
+  <p>Entre na prévia interativa para conhecer a tela de rota.</p>
+  <form id="demo-form"><label for="demo-user">Login de demonstração</label><input id="demo-user" name="login" value="yasmin loom" autocomplete="off"><button class="btn" type="submit">Entrar na demonstração →</button></form>
+  <p class="demo-note">Acesso aberto para demonstração, sem validação de senha. Os dados e ações desta prévia são simulados e não são salvos.</p>
+</section>
+<section class="demo-card" id="demo-dashboard" hidden>
+  <div class="demo-head"><div><p class="eyebrow">OPERAÇÃO DE HOJE · PRÉVIA</p><h1>Olá, <span id="demo-name">yasmin loom</span></h1><p>Veja como a área do entregador organiza uma rota.</p></div><button type="button" id="demo-exit">Voltar</button></div>
+  <p class="demo-note">Modo demonstração: nenhuma conta foi autenticada e nada será registrado.</p>
+  <div class="demo-stats"><div class="demo-stat">Paradas<b>2 de exemplo</b></div><div class="demo-stat">Percurso estimado<b>8,4 km</b></div><div class="demo-stat">Status<b id="demo-status">Aguardando início</b></div></div>
+  <div class="demo-route"><b>ROTA DE DEMONSTRAÇÃO</b><div class="demo-line"><span class="demo-dot"></span><span>Base Logus</span></div><div class="demo-line"><span class="demo-van">🚚</span><span id="demo-route-text">Veículo pronto para sair</span></div><div class="demo-line"><span class="demo-dot"></span><span>Destino · Pinheiros</span></div></div>
+  <div class="demo-stop"><b>LG1001 · Cliente de demonstração</b><span>Preparação</span></div><div class="demo-stop"><b>LG1002 · Cliente de demonstração</b><span>Próxima parada</span></div>
+  <button class="demo-start" type="button" id="demo-start">Iniciar rota de demonstração</button>
+  <a class="demo-exit" href="./">Voltar à landing page</a>
+</section>
+</main>
+<script>
+const form=document.getElementById('demo-form');
+form.addEventListener('submit',event=>{event.preventDefault();const name=document.getElementById('demo-user').value.trim()||'yasmin loom';document.getElementById('demo-name').textContent=name;document.getElementById('demo-login').hidden=true;document.getElementById('demo-dashboard').hidden=false;});
+document.getElementById('demo-exit').addEventListener('click',()=>{document.getElementById('demo-dashboard').hidden=true;document.getElementById('demo-login').hidden=false;});
+document.getElementById('demo-start').addEventListener('click',event=>{document.getElementById('demo-status').textContent='Em rota · simulada';document.getElementById('demo-route-text').textContent='Veículo em rota de demonstração';event.currentTarget.textContent='Rota de demonstração iniciada';});
+</script>
 </body></html>
